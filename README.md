@@ -52,11 +52,36 @@ If your key requires a subscriber PIN, also set `TVDB_PIN`. TMDB is used only as
 
 See [COMPARISON.md](./COMPARISON.md) for a detailed 1:1 feature comparison against the original TV Time app.
 
+## Deploy (Vercel)
+
+Connected to GitHub: [grey-chair-dev/tv-time-clone](https://github.com/grey-chair-dev/tv-time-clone)
+
+```bash
+npm run build
+vercel --prod
+```
+
+Set these env vars in the [Vercel dashboard](https://vercel.com) (or via `vercel env add`):
+
+| Variable | Required |
+|----------|----------|
+| `DATABASE_URL` | Yes — Neon Postgres connection string |
+| `TVDB_API_KEY` | Yes — for live show/movie metadata |
+| `TVDB_PIN` | Only if your TVDB key requires it |
+
+Vercel runs the Express API as a serverless function at `/api/*` and serves the Vite frontend as static files. Connect your Neon database via the [Vercel + Neon integration](https://vercel.com/integrations/neon).
+
+For the **iPhone app** pointing at production:
+
+```bash
+VITE_API_URL=https://your-app.vercel.app/api npm run build:ios
+```
+
 ## iPhone App (Capacitor)
 
-The same UI runs as a native iOS app. The Express API still runs on your Mac — the app is the frontend shell.
+The same UI runs as a native iOS app. Point it at your Vercel API (see above) or run the API locally during development.
 
-### Simulator (easiest)
+### Simulator (local API)
 
 ```bash
 npm install
@@ -93,4 +118,5 @@ In Xcode, pick an **iPhone simulator** and press Run. The app calls `http://127.
 | `npm run dev` | Start API + frontend dev servers |
 | `npm run build` | Build frontend for production |
 | `npm run db:migrate` | Create Neon tables + seed demo data |
-| `npm start` | Run production server |
+| `vercel --prod` | Deploy to Vercel |
+| `npm start` | Run production server locally |
