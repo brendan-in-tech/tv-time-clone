@@ -24,16 +24,16 @@ function toPg(query) {
 }
 
 export async function get(query, ...params) {
-  const rows = await getSql()(toPg(query), params);
+  const rows = await getSql().query(toPg(query), params);
   return rows[0];
 }
 
 export async function all(query, ...params) {
-  return getSql()(toPg(query), params);
+  return getSql().query(toPg(query), params);
 }
 
 export async function run(query, ...params) {
-  const rows = await getSql()(toPg(query), params);
+  const rows = await getSql().query(toPg(query), params);
   return {
     changes: rows.length,
     lastInsertRowid: rows[0]?.id ?? null,
@@ -120,8 +120,20 @@ async function seedDemoUser() {
 }
 
 export async function initDb() {
-  const schema = readFileSync(join(__dirname, 'schema.sql'), 'utf8');
-  await getSql()(schema);
+  const exists = await get(`
+    SELECT EXISTS (
+      SELECT FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'users'
+    ) AS ok
+  `);
+
+  if (!exists?.ok) {
+    const schema = readFileSync(join(__dirname, 'schema.sql'), 'utf8');
+    const statements = schema.split(';').map(s => s.trim()).filter(Boolean);
+    for (const statement of statements) {
+      await getSql().query(statement);
+    }
+  }
+
   await seedDemoUser();
   console.log('Neon database ready');
 }
