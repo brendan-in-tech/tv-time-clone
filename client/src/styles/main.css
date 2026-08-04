@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; }
+  body { overscroll-behavior: none; }
+}
+
+@layer components {
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-tv-yellow focus-visible:ring-offset-2 focus-visible:ring-offset-tv-bg;
+  }
+
+  .interactive {
+    @apply focus-ring transition-colors duration-150;
+  }
+
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  /* TV Time bottom nav */
+  .tab-active { @apply text-tv-yellow; }
+  .tab-inactive { @apply text-tv-muted; }
+  .tv-nav-icon { @apply w-6 h-6; }
+
+  /* Signature yellow progress bar on posters */
+  .progress-bar {
+    @apply h-[3px] rounded-none bg-tv-border/60 overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full bg-tv-yellow rounded-none transition-[width] duration-200 ease-out;
+  }
+
+  .poster-card {
+    @apply relative block rounded-poster overflow-hidden bg-tv-card aspect-[2/3] cursor-pointer transition-transform active:scale-[0.97] focus-ring;
+  }
+  .poster-card .tv-poster-progress {
+    @apply absolute bottom-0 left-0 right-0;
+  }
+
+  .btn-primary {
+    @apply interactive bg-tv-yellow text-black font-bold px-5 py-2.5 min-h-11 rounded-full text-sm uppercase tracking-wide hover:bg-tv-yellowDark active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply interactive text-tv-muted hover:text-tv-text px-3 py-2 min-h-11 rounded-lg text-sm;
+  }
+
+  .btn-icon {
+    @apply interactive inline-flex items-center justify-center min-h-11 min-w-11 rounded-full;
+  }
+
+  /* TV Time uppercase segment tabs */
+  .tv-tabs {
+    @apply flex gap-0 mb-5 border-b border-tv-border;
+  }
+  .tv-tab {
+    @apply interactive flex-1 text-center py-3 text-xs font-bold uppercase tracking-wider text-tv-muted border-b-2 border-transparent -mb-px;
+  }
+  .tv-tab--active {
+    @apply text-tv-yellow border-tv-yellow;
+  }
+
+  .chip {
+    @apply interactive px-3 py-2 min-h-11 rounded-full text-xs font-medium border border-tv-border text-tv-muted;
+  }
+  .chip-active {
+    @apply bg-tv-yellow/10 border-tv-yellow text-tv-yellow;
+  }
+
+  .section-title {
+    @apply text-sm font-bold uppercase tracking-wider text-tv-muted mb-3;
+  }
+
+  .page-content {
+    @apply flex-1 overflow-y-auto pb-24 px-4 pt-2;
+  }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .native-app #app {
+    max-width: none;
+  }
+
+  .native-app .page-content {
+    padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .native-app nav.safe-bottom {
+    max-width: none;
+  }
+
+  .ios-app header.sticky {
+    padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));
+  }
+
+  .list-row {
+    @apply flex gap-3 bg-tv-card rounded-poster p-3 interactive hover:bg-tv-surface;
+  }
+
+  /* TV Time episode checkmark */
+  .ep-toggle {
+    @apply btn-icon shrink-0 w-11 h-11 rounded-full border-2 text-sm font-bold;
+  }
+  .ep-toggle--watched {
+    @apply bg-tv-yellow border-tv-yellow text-black;
+  }
+  .ep-toggle--unwatched {
+    @apply border-tv-border text-tv-muted bg-transparent;
+  }
+
+  /* Profile TV Time clock */
+  .tv-clock {
+    @apply text-center py-6 mb-4;
+  }
+  .tv-clock__label {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-tv-muted mb-1;
+  }
+  .tv-clock__time {
+    @apply text-5xl font-bold text-tv-yellow tracking-tight leading-none;
+  }
+  .tv-clock__sub {
+    @apply text-xs text-tv-muted mt-2;
+  }
+
+  .stat-grid {
+    @apply grid grid-cols-2 gap-px bg-tv-border rounded-xl overflow-hidden mb-6;
+  }
+  .stat-cell {
+    @apply bg-tv-card p-4 text-center;
+  }
+  .stat-cell__value {
+    @apply text-2xl font-bold text-tv-text;
+  }
+  .stat-cell__label {
+    @apply text-xs text-tv-muted mt-1 uppercase tracking-wide;
+  }
+
+  .badge-circle {
+    @apply shrink-0 w-16 h-16 rounded-full bg-tv-card border border-tv-border flex flex-col items-center justify-center;
+  }
+
+  .continue-card {
+    @apply flex gap-3 bg-tv-card rounded-poster p-3 mb-5 border border-tv-border/50;
+  }
+
+  .view-toggle {
+    @apply flex gap-1 p-1 bg-tv-surface rounded-lg;
+  }
+  .view-toggle__btn {
+    @apply interactive p-2 rounded-md min-h-11 min-w-11 flex items-center justify-center text-tv-muted;
+  }
+  .view-toggle__btn--active {
+    @apply bg-tv-card text-tv-yellow;
+  }
+
+  .season-pill {
+    @apply interactive shrink-0 px-4 py-2 min-h-11 rounded-full text-sm font-semibold border border-tv-border text-tv-muted;
+  }
+  .season-pill--active {
+    @apply bg-tv-yellow text-black border-tv-yellow;
+  }
+
+  .spoiler-blur {
+    @apply blur-md select-none pointer-events-none;
+  }
+
+  .search-bar {
+    @apply w-full bg-tv-card border border-tv-border rounded-xl px-4 py-3 text-sm focus-ring min-h-11 placeholder:text-tv-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
