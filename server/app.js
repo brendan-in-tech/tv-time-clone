@@ -26,4 +26,12 @@ app.use(async (req, res, next) => {
 
 app.use('/api', apiRoutes);
 
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({
+    error: err.message || 'Server error',
+    hint: !process.env.DATABASE_URL ? 'Set DATABASE_URL in Vercel environment variables' : undefined,
+  });
+});
+
 export default app;

@@ -1,42 +1,42 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
-import { Pool, neonConfig } from '@neondatabase/serverless';
-import ws from 'ws';
+import { neon } from '@neondatabase/serverless';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-neonConfig.webSocketConstructor = ws;
+let sql = null;
 
-const connectionString = process.env.DATABASE_URL;
-if (!connectionString) {
-  throw new Error(
-    'DATABASE_URL is required. Create a free database at https://neon.tech and add the connection string to .env'
-  );
+function getSql() {
+  const connectionString = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+  if (!connectionString) {
+    throw new Error(
+      'DATABASE_URL is required. Connect Neon in Vercel integrations or add the connection string to env vars.'
+    );
+  }
+  if (!sql) sql = neon(connectionString);
+  return sql;
 }
 
-const pool = new Pool({ connectionString });
-
-function toPg(sql) {
+function toPg(query) {
   let i = 0;
-  return sql.replace(/\?/g, () => `$${++i}`);
+  return query.replace(/\?/g, () => `$${++i}`);
 }
 
-export async function get(sql, ...params) {
-  const { rows } = await pool.query(toPg(sql), params);
+export async function get(query, ...params) {
+  const rows = await getSql()(toPg(query), params);
   return rows[0];
 }
 
-export async function all(sql, ...params) {
-  const { rows } = await pool.query(toPg(sql), params);
-  return rows;
+export async function all(query, ...params) {
+  return getSql()(toPg(query), params);
 }
 
-export async function run(sql, ...params) {
-  const result = await pool.query(toPg(sql), params);
+export async function run(query, ...params) {
+  const rows = await getSql()(toPg(query), params);
   return {
-    changes: result.rowCount,
-    lastInsertRowid: result.rows[0]?.id ?? null,
+    changes: rows.length,
+    lastInsertRowid: rows[0]?.id ?? null,
   };
 }
 
@@ -121,7 +121,7 @@ async function seedDemoUser() {
 
 export async function initDb() {
   const schema = readFileSync(join(__dirname, 'schema.sql'), 'utf8');
-  await pool.query(schema);
+  await getSql()(schema);
   await seedDemoUser();
   console.log('Neon database ready');
 }
