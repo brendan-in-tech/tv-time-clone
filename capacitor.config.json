@@ -1,7 +1,7 @@
 {
   "appId": "com.tvtimeclone.app",
   "appName": "TV Time",
-  "webDir": "dist/client",
+  "webDir": "public",
   "server": {
     "androidScheme": "https",
     "iosScheme": "capacitor"
