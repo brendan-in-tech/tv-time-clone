@@ -54,8 +54,6 @@ See [COMPARISON.md](./COMPARISON.md) for a detailed 1:1 feature comparison again
 
 ## Deploy (Vercel)
 
-Connected to GitHub: [grey-chair-dev/tv-time-clone](https://github.com/grey-chair-dev/tv-time-clone)
-
 ```bash
 npm run build
 vercel --prod
