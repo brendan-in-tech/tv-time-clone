@@ -1,6 +1,7 @@
 import { readFileSync } from 'fs';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
+import { getProviderName } from './media.js';
 import { neon } from '@neondatabase/serverless';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -50,11 +51,20 @@ async function seedDemoUser() {
   );
   const userId = result.lastInsertRowid;
 
+  // TheTVDB and TMDB number titles differently; the built-in demo catalog uses TMDB ids.
+  const tvdbMode = getProviderName() === 'tvdb';
+  const id = (tvdbId, tmdbId) => (tvdbMode ? tvdbId : tmdbId);
+  const bb = id(81189, 1396);
+  const got = id(121361, 1399);
+  const st = id(305288, 66732);
+  const arcane = id(371028, 94605);
+  const tmdbPoster = path => `https://image.tmdb.org/t/p/w342${path}`;
+
   const demoShows = [
-    { tmdb_id: 81189, title: 'Breaking Bad', poster_path: 'https://artworks.thetvdb.com/banners/posters/81189-10.jpg', total_episodes: 62 },
-    { tmdb_id: 121361, title: 'Game of Thrones', poster_path: 'https://artworks.thetvdb.com/banners/posters/121361-4.jpg', total_episodes: 73 },
-    { tmdb_id: 305288, title: 'Stranger Things', poster_path: 'https://artworks.thetvdb.com/banners/posters/305288-4.jpg', total_episodes: 42 },
-    { tmdb_id: 371028, title: 'Arcane', poster_path: 'https://artworks.thetvdb.com/banners/v4/series/371028/posters', total_episodes: 18 },
+    { tmdb_id: bb, title: 'Breaking Bad', poster_path: 'https://artworks.thetvdb.com/banners/posters/81189-10.jpg', total_episodes: 62 },
+    { tmdb_id: got, title: 'Game of Thrones', poster_path: 'https://artworks.thetvdb.com/banners/posters/121361-4.jpg', total_episodes: 73 },
+    { tmdb_id: st, title: 'Stranger Things', poster_path: 'https://artworks.thetvdb.com/banners/posters/305288-4.jpg', total_episodes: 42 },
+    { tmdb_id: arcane, title: 'Arcane', poster_path: tmdbPoster('/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg'), total_episodes: 18 },
   ];
 
   for (const show of demoShows) {
@@ -65,10 +75,10 @@ async function seedDemoUser() {
   }
 
   const watched = [
-    [81189, 1, 1, 58], [81189, 1, 2, 48], [81189, 1, 3, 48],
-    [121361, 1, 1, 62], [121361, 1, 2, 56],
-    [305288, 1, 1, 49], [305288, 1, 2, 55], [305288, 1, 3, 51],
-    [371028, 1, 1, 41], [371028, 1, 2, 41],
+    [bb, 1, 1, 58], [bb, 1, 2, 48], [bb, 1, 3, 48],
+    [got, 1, 1, 62], [got, 1, 2, 56],
+    [st, 1, 1, 49], [st, 1, 2, 55], [st, 1, 3, 51],
+    [arcane, 1, 1, 41], [arcane, 1, 2, 41],
   ];
 
   for (const [showId, season, ep, runtime] of watched) {
@@ -79,9 +89,9 @@ async function seedDemoUser() {
   }
 
   const demoMovies = [
-    { tmdb_id: 247, title: 'Fight Club', poster_path: 'https://artworks.thetvdb.com/banners/movies/247/posters/5f61', runtime: 139, watched: 1 },
-    { tmdb_id: 113, title: 'Inception', poster_path: 'https://artworks.thetvdb.com/banners/movies/113/posters/2195', runtime: 148, watched: 1 },
-    { tmdb_id: 287533, title: 'Oppenheimer', poster_path: 'https://artworks.thetvdb.com/banners/v4/movie/287533/posters', runtime: 180, watched: 0, release_date: '2023-07-21' },
+    { tmdb_id: id(247, 550), title: 'Fight Club', poster_path: tmdbPoster('/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg'), runtime: 139, watched: 1 },
+    { tmdb_id: id(113, 27205), title: 'Inception', poster_path: null, runtime: 148, watched: 1 },
+    { tmdb_id: id(287533, 872585), title: 'Oppenheimer', poster_path: null, runtime: 180, watched: 0, release_date: '2023-07-21' },
   ];
 
   for (const movie of demoMovies) {
@@ -113,7 +123,7 @@ async function seedDemoUser() {
 
   await run(
     'INSERT INTO comments (user_id, media_type, media_id, body) VALUES (?, ?, ?, ?)',
-    userId, 'episode', '81189-1-1', 'What an opening. That RV scene is iconic.'
+    userId, 'episode', `${bb}-1-1`, 'What an opening. That RV scene is iconic.'
   );
 
   return userId;

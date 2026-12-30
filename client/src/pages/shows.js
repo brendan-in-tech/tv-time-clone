@@ -34,7 +34,7 @@ export async function showsPage() {
         href: `/show/${continueShow.tmdb_id}`,
         posterUrl: continueShow.poster_url,
         title: continueShow.title,
-        subtitle: `S?E? · ${continueShow.progress?.watched || 0} of ${continueShow.progress?.total || '?'} episodes`,
+        subtitle: `${continueShow.progress?.watched || 0} of ${continueShow.progress?.total || '?'} episodes`,
         progress: continueShow.progress?.percent || 0,
       }) : ''}
 

@@ -3,24 +3,24 @@ const IMG_BASE = 'https://image.tmdb.org/t/p';
 
 const DEMO_DATA = {
   trendingShows: [
-    { id: 1396, name: 'Breaking Bad', poster_path: '/ggFHVNu6YYI5L9pCfOacjizxPF.jpg', vote_average: 8.9, first_air_date: '2008-01-20', overview: 'A chemistry teacher diagnosed with cancer turns to cooking meth.' },
+    { id: 1396, name: 'Breaking Bad', poster_path: '/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg', vote_average: 8.9, first_air_date: '2008-01-20', overview: 'A chemistry teacher diagnosed with cancer turns to cooking meth.' },
     { id: 66732, name: 'Stranger Things', poster_path: '/49WJfeN0moxb9IPfGn8AIqMGskD.jpg', vote_average: 8.6, first_air_date: '2016-07-15', overview: 'When a young boy vanishes, a small town uncovers a mystery.' },
-    { id: 94605, name: 'Arcane', poster_path: '/fqldf2t8ztc9aiwnPHGY3TphOSY.jpg', vote_average: 8.8, first_air_date: '2021-11-06', overview: 'Amid the stark discord of Piltover and Zaun, two sisters fight on rival sides.' },
-    { id: 1399, name: 'Game of Thrones', poster_path: '/1XS1oqL89opfnbLl8WnZY1O1uJ2.jpg', vote_average: 8.4, first_air_date: '2011-04-17', overview: 'Nine noble families fight for control over the lands of Westeros.' },
-    { id: 82856, name: 'The Mandalorian', poster_path: '/eU1i6eHXlzMOlEq0ku1Rzq7Y4wM.jpg', vote_average: 8.5, first_air_date: '2019-11-12', overview: 'The travels of a lone bounty hunter in the outer reaches of the galaxy.' },
-    { id: 76479, name: 'The Boys', poster_path: '/2zmTngn1tew1ZRq40OMpm8Ic3pZ.jpg', vote_average: 8.4, first_air_date: '2019-07-26', overview: 'A group of vigilantes set out to take down corrupt superheroes.' },
+    { id: 94605, name: 'Arcane', poster_path: '/87C0wecB8bHb1PsrKBI4kJiEkgV.jpg', vote_average: 8.8, first_air_date: '2021-11-06', overview: 'Amid the stark discord of Piltover and Zaun, two sisters fight on rival sides.' },
+    { id: 1399, name: 'Game of Thrones', poster_path: '/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg', vote_average: 8.4, first_air_date: '2011-04-17', overview: 'Nine noble families fight for control over the lands of Westeros.' },
+    { id: 82856, name: 'The Mandalorian', poster_path: null, vote_average: 8.5, first_air_date: '2019-11-12', overview: 'The travels of a lone bounty hunter in the outer reaches of the galaxy.' },
+    { id: 76479, name: 'The Boys', poster_path: null, vote_average: 8.4, first_air_date: '2019-07-26', overview: 'A group of vigilantes set out to take down corrupt superheroes.' },
   ],
   trendingMovies: [
-    { id: 872585, title: 'Oppenheimer', poster_path: '/8Gxv8gSFCU0XGDykEGv7zR1n1ua.jpg', vote_average: 8.1, release_date: '2023-07-21', overview: 'The story of American scientist J. Robert Oppenheimer.' },
+    { id: 872585, title: 'Oppenheimer', poster_path: null, vote_average: 8.1, release_date: '2023-07-21', overview: 'The story of American scientist J. Robert Oppenheimer.' },
     { id: 550, title: 'Fight Club', poster_path: '/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg', vote_average: 8.4, release_date: '1999-10-15', overview: 'An insomniac office worker forms an underground fight club.' },
-    { id: 27205, title: 'Inception', poster_path: '/9oGK5exfa6Q8lRWhHZfNvmro4in.jpg', vote_average: 8.4, release_date: '2010-07-16', overview: 'A thief who steals corporate secrets through dream-sharing technology.' },
+    { id: 27205, title: 'Inception', poster_path: null, vote_average: 8.4, release_date: '2010-07-16', overview: 'A thief who steals corporate secrets through dream-sharing technology.' },
     { id: 155, title: 'The Dark Knight', poster_path: '/qJ2tW6WMUDux911r6m7haRef0WH.jpg', vote_average: 8.5, release_date: '2008-07-18', overview: 'Batman raises the stakes in his war on crime.' },
     { id: 157336, title: 'Interstellar', poster_path: '/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg', vote_average: 8.4, release_date: '2014-11-07', overview: 'A team of explorers travel through a wormhole in space.' },
   ],
   showDetails: {
     1396: {
-      id: 1396, name: 'Breaking Bad', poster_path: '/ggFHVNu6YYI5L9pCfOacjizxPF.jpg',
-      backdrop_path: '/tsRy63MuVuc7URlKJeeXaxYktiV.jpg', overview: 'A chemistry teacher diagnosed with cancer turns to cooking meth.',
+      id: 1396, name: 'Breaking Bad', poster_path: '/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg',
+      backdrop_path: null, overview: 'A chemistry teacher diagnosed with cancer turns to cooking meth.',
       first_air_date: '2008-01-20', status: 'Ended', number_of_seasons: 5, number_of_episodes: 62,
       genres: [{ id: 18, name: 'Drama' }, { id: 80, name: 'Crime' }],
       networks: [{ name: 'AMC' }],
@@ -32,23 +32,23 @@ const DEMO_DATA = {
         ]},
       ],
       credits: { cast: [
-        { name: 'Bryan Cranston', character: 'Walter White', profile_path: '/fnglr16yO2M8kGJ1O9Q5kcp85dM.jpg' },
-        { name: 'Aaron Paul', character: 'Jesse Pinkman', profile_path: '/78AgyLRQDMQkF1uHFR0Mrt2T0gJ.jpg' },
+        { name: 'Bryan Cranston', character: 'Walter White', profile_path: null },
+        { name: 'Aaron Paul', character: 'Jesse Pinkman', profile_path: null },
       ]},
-      watch_providers: { results: { US: { flatrate: [{ provider_name: 'Netflix', logo_path: '/pbpMk2JmcoNnQwx5JGpXng6W2as.jpg' }] } } },
+      watch_providers: { results: { US: { flatrate: [{ provider_name: 'Netflix', logo_path: null }] } } },
     },
   },
   movieDetails: {
     550: {
       id: 550, title: 'Fight Club', poster_path: '/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg',
-      backdrop_path: '/52AvEk0GXYWqnDlq7Fk3Uvm0hQR.jpg', overview: 'An insomniac office worker forms an underground fight club.',
+      backdrop_path: null, overview: 'An insomniac office worker forms an underground fight club.',
       release_date: '1999-10-15', runtime: 139, status: 'Released',
       genres: [{ id: 18, name: 'Drama' }],
       credits: { cast: [
-        { name: 'Brad Pitt', character: 'Tyler Durden', profile_path: '/cckcYc2v0yh1tc9Qjrlpt1XDZUk.jpg' },
-        { name: 'Edward Norton', character: 'The Narrator', profile_path: '/5XBzD5GlTcq4c9nUJkJW0wVz4L8.jpg' },
+        { name: 'Brad Pitt', character: 'Tyler Durden', profile_path: null },
+        { name: 'Edward Norton', character: 'The Narrator', profile_path: null },
       ]},
-      watch_providers: { results: { US: { rent: [{ provider_name: 'Amazon Video', logo_path: '/emthpNHZeIX0daGv8hFgHDENpe3.jpg' }] } } },
+      watch_providers: { results: { US: { rent: [{ provider_name: 'Amazon Video', logo_path: null }] } } },
     },
   },
 };
@@ -121,13 +121,17 @@ export async function discoverMovies({ genre } = {}) {
 export async function getShowDetails(id) {
   const data = await tmdbFetch(`/tv/${id}`, { append_to_response: 'credits,watch/providers' });
   if (data) return data;
-  return DEMO_DATA.showDetails[id] || null;
+  return DEMO_DATA.showDetails[id]
+    || DEMO_DATA.trendingShows.find(s => s.id === id)
+    || null;
 }
 
 export async function getMovieDetails(id) {
   const data = await tmdbFetch(`/movie/${id}`, { append_to_response: 'credits,watch/providers' });
   if (data) return data;
-  return DEMO_DATA.movieDetails[id] || null;
+  return DEMO_DATA.movieDetails[id]
+    || DEMO_DATA.trendingMovies.find(m => m.id === id)
+    || null;
 }
 
 export async function getShowSeason(showId, seasonNumber) {
